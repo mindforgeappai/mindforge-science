@@ -4,416 +4,361 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Science Behind MindForge</title>
-  <meta name="description" content="Every game in MindForge is built on published cognitive science research. Here's exactly what the studies say." />
+  <meta name="description" content="Every game in MindForge is built on published cognitive science research. This page lists the studies, with links to the originals." />
   <meta property="og:title" content="The Science Behind MindForge" />
-  <meta property="og:description" content="Real research. Real cognitive training. See the studies." />
+  <meta property="og:description" content="The peer-reviewed studies behind each MindForge game, with links to the originals." />
   <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Same palette as the app. Night: graphite surfaces, off-white text.
+       Day: warm paper surfaces, charcoal text. Colour is kept for the brand
+       mark, the headline and each game's own accent. */
     :root {
-      --bg:            #05060E;
-      --bg-mid:        #080B14;
-      --surface:       #0C101B;
-      --surface-2:     #111626;
-      --border:        rgba(120,160,255,0.08);
-      --border-bright: rgba(120,160,255,0.18);
-      --cyan:   #00E8FF;
-      --blue:   #4A8CFF;
-      --violet: #9B5FFF;
-      --pink:   #FF4FD8;
-      --orange: #FF8C3A;
-      --nebula: #3BFFC8;
-      --text:       #DDE4F5;
-      --text-muted: #7A849E;
-      --text-dim:   #3D4460;
-      --link:       #7EC8FF;
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body:    'DM Sans', sans-serif;
-      --font-mono:    'DM Mono', monospace;
+      --bg: #101114;
+      --card: #191c21;
+      --surface: #23272e;
+      --line: #363c46;
+      --line-soft: #2a2f37;
+      --text: #f2f1ee;
+      --text-2: #adb4bf;
+      --text-3: #929caa;
+      --teal: #3dffd2;
+      --purple: #b49bff;
+      --amber: #ffc55c;
+      --rose: #ff8a9e;
+      --spectrum: linear-gradient(100deg, #3de8ff, #b06bff, #ff5bd0, #ffc53d);
+      --tint: 14%;
     }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f2ed;
+        --card: #fffdf9;
+        --surface: #ebe8e1;
+        --line: #adb1b6;
+        --line-soft: #d5d3cd;
+        --text: #22262d;
+        --text-2: #494f59;
+        --text-3: #585f6a;
+        --teal: #245c61;
+        --purple: #604782;
+        --amber: #72501f;
+        --rose: #8f463d;
+        --spectrum: linear-gradient(100deg, #0e8fa8, #7a3fd0, #c4309a, #b07a10);
+        --tint: 12%;
+      }
+      .logo-night { display: none; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .logo-day { display: none; }
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    .nebula-bg {
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 0; overflow: hidden;
+    img { display: block; }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--text-3);
     }
-    .nebula-bg::before {
-      content: '';
-      position: absolute;
-      top: -20%; right: -15%;
-      width: 70vw; height: 70vw;
-      max-width: 600px; max-height: 600px;
-      background: radial-gradient(ellipse at 60% 40%,
-        rgba(0,232,255,0.055) 0%,
-        rgba(74,140,255,0.04) 35%,
-        rgba(155,95,255,0.025) 60%,
-        transparent 75%);
-      border-radius: 50%;
-      animation: nebulaShift 18s ease-in-out infinite alternate;
-    }
-    .nebula-bg::after {
-      content: '';
-      position: absolute;
-      bottom: 10%; left: -10%;
-      width: 50vw; height: 50vw;
-      max-width: 400px; max-height: 400px;
-      background: radial-gradient(ellipse,
-        rgba(155,95,255,0.04) 0%,
-        rgba(255,79,216,0.025) 45%,
-        transparent 70%);
-      border-radius: 50%;
-      animation: nebulaShift 22s ease-in-out infinite alternate-reverse;
-    }
-    @keyframes nebulaShift {
-      0%   { transform: translate(0,0) scale(1); }
-      100% { transform: translate(3%,4%) scale(1.06); }
-    }
-    body::after {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      opacity: 0.025; pointer-events: none; z-index: 999;
-    }
-    .wrap { position: relative; z-index: 1; }
-    .container { max-width: 680px; margin: 0 auto; padding: 0 22px; }
 
     nav {
-      padding: 18px 22px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0;
-      background: rgba(5,6,14,0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 100;
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line-soft);
     }
-    .nav-brand { display: flex; align-items: center; gap: 10px; }
-    .nav-logo-img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; filter: drop-shadow(0 0 6px rgba(0,232,255,0.3)); }
-    .nav-logo {
-      font-family: var(--font-display);
-      font-weight: 700; font-size: 16px;
-      letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    .nav-inner {
+      max-width: 680px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .nav-tag { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-inner img { height: 26px; width: auto; }
 
-    .hero { padding: 88px 0 60px; }
-    .hero-eyebrow {
-      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--nebula); margin-bottom: 22px;
-      opacity: 0; animation: fadeUp 0.55s ease forwards 0.1s;
+    .hero { padding: 64px 0 40px; }
+    .hero h1 {
+      font-size: clamp(38px, 9vw, 56px); font-weight: 700; line-height: 1.04;
+      letter-spacing: -0.02em; margin: 14px 0 22px; text-wrap: balance;
     }
-    .hero-title {
-      font-family: var(--font-display); font-size: clamp(38px, 9vw, 58px);
-      font-weight: 700; line-height: 1.02; color: var(--text); margin-bottom: 30px;
-      opacity: 0; animation: fadeUp 0.55s ease forwards 0.2s;
+    .spectrum {
+      background: var(--spectrum);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
     }
-    .gradient-word {
-      background: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 35%, var(--violet) 65%, var(--pink) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .hero-intro {
-      font-size: 16px; font-weight: 300; line-height: 1.85;
-      color: var(--text-muted); max-width: 540px;
-      opacity: 0; animation: fadeUp 0.55s ease forwards 0.32s;
-    }
-    .hero-intro strong { color: var(--text); font-weight: 500; }
-    .hero-visual { margin-top: 44px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.44s; }
-    .brain-card {
-      background: var(--surface); border: 1px solid var(--border-bright);
-      border-radius: 16px; padding: 28px 30px;
-      display: flex; align-items: center; gap: 20px;
-      position: relative; overflow: hidden;
-    }
-    .brain-card::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(0,232,255,0.04) 0%, rgba(155,95,255,0.04) 50%, rgba(255,79,216,0.03) 100%);
-      pointer-events: none;
-    }
-    .brain-icon { font-size: 44px; flex-shrink: 0; filter: drop-shadow(0 0 14px rgba(0,232,255,0.35)); }
-    .brain-card-text h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
-    .brain-card-text p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+    .hero-intro { font-size: 17px; color: var(--text-2); max-width: 56ch; }
+    .hero-intro strong { color: var(--text); font-weight: 600; }
 
-    .divider { height: 1px; background: linear-gradient(to right, transparent, var(--border-bright), transparent); margin: 52px 0; }
-    .section-label {
-      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--text-dim); margin-bottom: 32px;
-      display: flex; align-items: center; gap: 12px;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 17px;
     }
-    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .summary { margin-top: 36px; padding: 20px; display: flex; align-items: center; gap: 20px; }
+    .summary img { width: 92px; height: auto; flex: none; }
+    .summary h2 { font-size: 18px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
+    .summary p { font-size: 14px; color: var(--text-2); }
 
-    .games { display: flex; flex-direction: column; gap: 10px; }
-    .game-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden;
-      opacity: 0; transform: translateY(18px);
-      transition: border-color 0.3s ease;
+    .section-label { margin: 40px 0 14px; }
+    .games { display: flex; flex-direction: column; gap: 12px; }
+    .game { padding: 22px; }
+    .game-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .glyph {
+      width: 56px; height: 56px; flex: none; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--accent) var(--tint), transparent);
     }
-    .game-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease; }
-    .game-card:hover { border-color: var(--border-bright); }
-    .game-card-inner { padding: 26px 26px 24px; }
-    .game-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
-    .game-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
-    .game-meta { flex: 1; }
-    .game-number { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; color: var(--text-dim); margin-bottom: 3px; text-transform: uppercase; }
-    .game-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.15; }
-    .game-what { font-size: 14px; font-weight: 300; color: var(--text-muted); line-height: 1.78; margin-bottom: 18px; }
-    .game-what strong { color: var(--text); font-weight: 500; }
+    .glyph svg { width: 38px; height: 38px; stroke: var(--accent); fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .glyph svg.dots { stroke-width: 9; }
+    .game .eyebrow { color: var(--accent); }
+    .game h2 { font-size: 22px; font-weight: 700; line-height: 1.15; margin-top: 3px; }
+    .game-what { font-size: 15px; color: var(--text-2); margin-bottom: 16px; }
+    .game-what strong { color: var(--text); font-weight: 600; }
     .finding {
-      background: var(--surface-2); border: 1px solid var(--border); border-left: 2px solid;
-      border-radius: 0 8px 8px 0; padding: 14px 16px; margin-bottom: 18px;
+      background: color-mix(in srgb, var(--accent) var(--tint), transparent);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;
     }
-    .finding-label { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px; opacity: 0.9; }
-    .finding-text { font-size: 13px; font-style: italic; color: var(--text-muted); line-height: 1.68; }
-    .finding-text strong { color: var(--text); font-style: normal; font-weight: 500; }
-    .study-links { display: flex; flex-direction: column; gap: 6px; }
-    .study-link {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 9px 11px; background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border); border-radius: 7px;
-      text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease;
+    .finding .eyebrow { color: var(--accent); margin-bottom: 6px; }
+    .finding p:last-child { font-size: 14px; color: var(--text-2); }
+    .finding strong { color: var(--text); font-weight: 600; }
+
+    .studies { display: flex; flex-direction: column; gap: 8px; list-style: none; }
+    .study {
+      display: flex; align-items: center; gap: 12px;
+      min-height: 44px; padding: 10px 14px;
+      background: var(--surface); border-radius: 12px;
+      text-decoration: none; color: var(--text);
     }
-    .study-link:hover { background: rgba(255,255,255,0.045); border-color: var(--border-bright); }
-    .study-link-icon { font-size: 12px; flex-shrink: 0; margin-top: 1px; }
-    .study-link-content { flex: 1; min-width: 0; }
-    .study-link-title { font-family: var(--font-mono); font-size: 11px; color: var(--link); line-height: 1.45; }
-    .study-link-meta { font-family: var(--font-mono); font-size: 9px; color: var(--text-dim); margin-top: 2px; }
+    .study:hover, .ref:hover { background: color-mix(in srgb, var(--text) 9%, var(--surface)); }
+    .study-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+    .study-meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .arrow { margin-left: auto; flex: none; width: 16px; height: 16px; stroke: var(--text-3); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .g1 .game-icon { background: rgba(0,232,255,0.1); }
-    .g1 .finding   { border-left-color: var(--cyan); }
-    .g1 .finding-label { color: var(--cyan); }
-    .g2 .game-icon { background: rgba(155,95,255,0.1); }
-    .g2 .finding   { border-left-color: var(--violet); }
-    .g2 .finding-label { color: var(--violet); }
-    .g3 .game-icon { background: rgba(255,79,216,0.1); }
-    .g3 .finding   { border-left-color: var(--pink); }
-    .g3 .finding-label { color: var(--pink); }
-    .g4 .game-icon { background: rgba(255,140,58,0.1); }
-    .g4 .finding   { border-left-color: var(--orange); }
-    .g4 .finding-label { color: var(--orange); }
+    .a-teal { --accent: var(--teal); }
+    .a-purple { --accent: var(--purple); }
+    .a-amber { --accent: var(--amber); }
+    .a-rose { --accent: var(--rose); }
 
-    .disclaimer {
-      background: rgba(155,95,255,0.05); border: 1px solid rgba(155,95,255,0.15);
-      border-radius: 10px; padding: 18px 20px; margin-top: 36px;
+    .disclaimer { margin-top: 24px; padding: 16px 18px; background: var(--surface); border-radius: 12px; }
+    .disclaimer p { font-size: 13px; color: var(--text-2); }
+    .disclaimer strong { color: var(--text); font-weight: 600; }
+
+    .refs { overflow: hidden; margin-bottom: 56px; }
+    .refs-head { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .refs-head h2 { font-size: 18px; font-weight: 700; }
+    .refs-head p { font-size: 13px; color: var(--text-3); margin-top: 2px; }
+    .refs ol { list-style: none; }
+    .refs li + li { border-top: 1px solid var(--line-soft); }
+    .ref {
+      display: flex; align-items: flex-start; gap: 14px; padding: 14px 20px;
+      text-decoration: none; color: var(--text); background: transparent;
     }
-    .disclaimer p { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
-    .disclaimer strong { color: var(--violet); font-weight: 500; }
+    .ref:hover { background: var(--surface); }
+    .ref-num { font-size: 12px; font-weight: 700; color: var(--text-3); font-variant-numeric: tabular-nums; min-width: 18px; padding-top: 2px; }
+    .ref-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .ref-meta { font-size: 12px; color: var(--text-3); margin-top: 3px; }
+    .ref .arrow { margin-top: 3px; }
 
-    .ref-section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 60px; }
-    .ref-header { padding: 18px 22px; border-bottom: 1px solid var(--border); background: linear-gradient(to right, rgba(0,232,255,0.04), rgba(155,95,255,0.04)); }
-    .ref-header-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text); }
-    .ref-header-sub { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 3px; }
-    .ref-row { display: flex; align-items: flex-start; gap: 12px; padding: 13px 22px; border-bottom: 1px solid var(--border); text-decoration: none; transition: background 0.2s ease; }
-    .ref-row:last-child { border-bottom: none; }
-    .ref-row:hover { background: var(--surface-2); }
-    .ref-num { font-family: var(--font-mono); font-size: 9px; color: var(--text-dim); min-width: 20px; margin-top: 3px; }
-    .ref-content { flex: 1; min-width: 0; }
-    .ref-title { font-size: 13px; color: var(--link); line-height: 1.5; }
-    .ref-authors { font-family: var(--font-mono); font-size: 9px; color: var(--text-dim); margin-top: 3px; }
-    .ref-arrow { font-size: 11px; color: var(--text-dim); margin-top: 3px; flex-shrink: 0; }
+    footer { border-top: 1px solid var(--line-soft); padding: 40px 0 56px; }
+    footer img { height: 26px; width: auto; margin: 0 auto 14px; }
+    footer p { text-align: center; font-size: 13px; color: var(--text-3); }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 8px; }
+    .footer-links a { color: var(--text-2); font-size: 13px; font-weight: 600; padding: 12px 10px; }
+    .footer-links a:hover { color: var(--text); }
 
-    footer { border-top: 1px solid var(--border); padding: 44px 0; text-align: center; }
-    .footer-logo {
-      font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: 0.08em;
-      background: linear-gradient(100deg, var(--cyan), var(--violet), var(--pink));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px;
-    }
-    .footer-note { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); line-height: 1.9; }
-    .footer-dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: linear-gradient(90deg, var(--cyan), var(--violet)); margin: 0 8px; vertical-align: middle; }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 480px) {
-      .game-card-inner { padding: 20px; }
-      .brain-card { flex-direction: column; text-align: center; }
-      .ref-row { padding: 12px 16px; }
+      .hero { padding-top: 44px; }
+      .game { padding: 18px; }
+      .summary { align-items: flex-start; }
+      .summary img { width: 64px; }
+      .nav-inner .eyebrow { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="nebula-bg"></div>
-  <div class="wrap">
-    <nav>
-      <div class="nav-brand"><img src="logo.png" alt="MindForge" class="nav-logo-img" /><span class="nav-logo">MindForge</span></div>
-      <span class="nav-tag">Research Reference</span>
-    </nav>
+  <nav>
+    <div class="nav-inner">
+      <img src="logo-night.png" alt="MindForge AI" class="logo-night" width="191" height="26" />
+      <img src="logo-day.png" alt="MindForge AI" class="logo-day" width="191" height="26" />
+      <span class="eyebrow">Research reference</span>
+    </div>
+  </nav>
 
+  <main>
     <div class="container">
       <section class="hero">
-        <p class="hero-eyebrow">Peer-reviewed · Publicly accessible</p>
-        <h1 class="hero-title">Research<br /><span class="gradient-word">references</span></h1>
+        <p class="eyebrow">Peer-reviewed · Publicly accessible</p>
+        <h1>Research <span class="spectrum">references</span></h1>
         <p class="hero-intro">Each game in MindForge is based on <strong>published, peer-reviewed research</strong>. This page lists the specific studies, with direct links to the originals.</p>
-        <div class="hero-visual">
-          <div class="brain-card">
-            <div class="brain-icon">🧬</div>
-            <div class="brain-card-text">
-              <h3>Four games, four cognitive domains</h3>
-              <p>Working memory, visuospatial memory, long-term retention, and retrieval practice. Each targets a different system studied independently in the literature.</p>
-            </div>
+        <div class="card summary">
+          <img src="brain-mark.png" alt="" width="92" height="79" />
+          <div>
+            <h2>Four games, four kinds of memory</h2>
+            <p>Long-term retention, working memory, sequential memory and associative memory. Each is a separate system, studied independently in the literature.</p>
           </div>
         </div>
       </section>
-    </div>
 
-    <div class="container">
-      <p class="section-label">The research by game</p>
+      <h2 class="eyebrow section-label">The research by game</h2>
       <div class="games">
 
-        <article class="game-card g4">
-          <div class="game-card-inner">
-            <div class="game-top">
-              <div class="game-icon">⚡</div>
-              <div class="game-meta">
-                <p class="game-number">Game 01</p>
-                <h2 class="game-title">Active Recall</h2>
-              </div>
+        <article class="card game a-rose">
+          <div class="game-top">
+            <div class="glyph" aria-hidden="true">
+              <svg viewBox="0 0 112 112"><path d="M74 35L85 37Q90 38 89 44L84 84Q83 89 77 88L61 86"/><path d="M31 30L66 23Q71 22 73 28L82 73Q83 79 77 80L42 87Q37 88 35 82L26 37Q25 31 31 30Z M37 44L63 39 M40 54L66 49 M43 64L59 61"/></svg>
             </div>
-            <p class="game-what">Participants study a set of items, then retrieve them from memory without cues. Based on the <strong>testing effect</strong>: the finding that actively retrieving information strengthens retention more than re-studying it.</p>
-            <div class="finding">
-              <p class="finding-label">Key research finding</p>
-              <p class="finding-text">Roediger & Karpicke (2006) found that participants who practiced retrieval <strong>retained significantly more after one week</strong> than those who re-studied the same material. Karpicke & Roediger (2007) replicated this with repeated retrieval practice.</p>
-            </div>
-            <div class="study-links">
-              <a class="study-link" href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener">
-                <span class="study-link-icon">📄</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Test-Enhanced Learning: memory tests improve long-term retention</div>
-                  <div class="study-link-meta">Roediger & Karpicke (2006) — Psychological Science · PubMed</div>
-                </div>
-              </a>
-              <a class="study-link" href="https://learninglab.psych.purdue.edu/downloads/2007/2007_Karpicke_Roediger_JML.pdf" target="_blank" rel="noopener">
-                <span class="study-link-icon">📄</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Repeated retrieval during learning is the key to long-term retention</div>
-                  <div class="study-link-meta">Karpicke & Roediger (2007) — Journal of Memory and Language (PDF)</div>
-                </div>
-              </a>
+            <div>
+              <p class="eyebrow">Long-term retention</p>
+              <h2>Active Recall</h2>
             </div>
           </div>
+          <p class="game-what">You study a list of words, then type back as many as you can from memory without cues. Based on the <strong>testing effect</strong>: the finding that actively retrieving information strengthens retention more than re-studying it.</p>
+          <div class="finding">
+            <p class="eyebrow">Key research finding</p>
+            <p>Roediger &amp; Karpicke (2006) found that participants who practiced retrieval <strong>retained significantly more after one week</strong> than those who re-studied the same material. Karpicke &amp; Roediger (2007) replicated this with repeated retrieval practice.</p>
+          </div>
+          <ul class="studies">
+            <li><a class="study" href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Test-enhanced learning: taking memory tests improves long-term retention</div>
+                <div class="study-meta">Roediger &amp; Karpicke (2006) · Psychological Science · PubMed</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+            <li><a class="study" href="https://learninglab.psych.purdue.edu/downloads/2007/2007_Karpicke_Roediger_JML.pdf" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Repeated retrieval during learning is the key to long-term retention</div>
+                <div class="study-meta">Karpicke &amp; Roediger (2007) · Journal of Memory and Language · PDF</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+          </ul>
         </article>
 
-        <article class="game-card g1">
-          <div class="game-card-inner">
-            <div class="game-top">
-              <div class="game-icon">🧠</div>
-              <div class="game-meta">
-                <p class="game-number">Game 02</p>
-                <h2 class="game-title">Dual N-Back</h2>
-              </div>
+        <article class="card game a-teal">
+          <div class="game-top">
+            <div class="glyph" aria-hidden="true">
+              <svg class="dots" viewBox="0 0 112 112"><path d="M32 32h.1 M56 32h.1 M80 32h.1 M32 56h.1 M80 56h.1 M32 80h.1 M56 80h.1 M80 80h.1"/><path d="M56 56h.1"/></svg>
             </div>
-            <p class="game-what">Participants track two streams of information simultaneously (visual positions and spoken letters) and identify matches from N steps back. Targets <strong>working memory and fluid intelligence</strong>.</p>
-            <div class="finding">
-              <p class="finding-label">Key research finding</p>
-              <p class="finding-text">Jaeggi et al. (2008) found that dual n-back training produced <strong>dose-dependent improvements in fluid intelligence</strong> after as few as 8 sessions. A 2015 meta-analysis (Au et al.) across 20 studies confirmed a small but significant effect.</p>
-            </div>
-            <div class="study-links">
-              <a class="study-link" href="https://pubmed.ncbi.nlm.nih.gov/18443283/" target="_blank" rel="noopener">
-                <span class="study-link-icon">📄</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Improving fluid intelligence with training on working memory</div>
-                  <div class="study-link-meta">Jaeggi et al. (2008) — PNAS · PubMed</div>
-                </div>
-              </a>
-              <a class="study-link" href="https://www.pnas.org/doi/10.1073/pnas.0801268105" target="_blank" rel="noopener">
-                <span class="study-link-icon">🔗</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Full text — Proceedings of the National Academy of Sciences</div>
-                  <div class="study-link-meta">DOI: 10.1073/pnas.0801268105</div>
-                </div>
-              </a>
-              <a class="study-link" href="https://scottbarrykaufman.com/wp-content/uploads/2014/08/au-et-al2014_nback-training-gf-meta-analysis.pdf" target="_blank" rel="noopener">
-                <span class="study-link-icon">📊</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Meta-analysis of all n-back training studies</div>
-                  <div class="study-link-meta">Au et al. (2015) — Psychonomic Bulletin & Review</div>
-                </div>
-              </a>
-              <a class="study-link" href="https://www.nature.com/articles/s41598-021-82663-w" target="_blank" rel="noopener">
-                <span class="study-link-icon">🔬</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Dual n-back shows superior transfer vs. Memory Palace training</div>
-                  <div class="study-link-meta">Scientific Reports — Nature, 2021</div>
-                </div>
-              </a>
+            <div>
+              <p class="eyebrow">Working memory</p>
+              <h2>Dual N-Back</h2>
             </div>
           </div>
+          <p class="game-what">You track two streams of information at once (a position on a grid and a spoken letter) and identify matches from N steps back. Targets <strong>working memory and fluid intelligence</strong>.</p>
+          <div class="finding">
+            <p class="eyebrow">Key research finding</p>
+            <p>Jaeggi et al. (2008) found that dual n-back training produced <strong>dose-dependent improvements in fluid intelligence</strong> after as few as 8 sessions. A 2015 meta-analysis (Au et al.) across 20 studies confirmed a small but significant effect.</p>
+          </div>
+          <ul class="studies">
+            <li><a class="study" href="https://pubmed.ncbi.nlm.nih.gov/18443283/" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Improving fluid intelligence with training on working memory</div>
+                <div class="study-meta">Jaeggi et al. (2008) · PNAS · PubMed</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+            <li><a class="study" href="https://www.pnas.org/doi/10.1073/pnas.0801268105" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Full text at the Proceedings of the National Academy of Sciences</div>
+                <div class="study-meta">DOI: 10.1073/pnas.0801268105</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+            <li><a class="study" href="https://scottbarrykaufman.com/wp-content/uploads/2014/08/au-et-al2014_nback-training-gf-meta-analysis.pdf" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Meta-analysis of n-back training studies</div>
+                <div class="study-meta">Au et al. (2015) · Psychonomic Bulletin &amp; Review · PDF</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+            <li><a class="study" href="https://www.nature.com/articles/s41598-021-82663-w" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Dual n-back training shows superior transfer effects compared to the method of loci</div>
+                <div class="study-meta">Li et al. (2021) · Scientific Reports</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+          </ul>
         </article>
 
-        <article class="game-card g2">
-          <div class="game-card-inner">
-            <div class="game-top">
-              <div class="game-icon">🔮</div>
-              <div class="game-meta">
-                <p class="game-number">Game 03</p>
-                <h2 class="game-title">Pattern Memory</h2>
-              </div>
+        <article class="card game a-purple">
+          <div class="game-top">
+            <div class="glyph" aria-hidden="true">
+              <svg viewBox="0 0 112 112"><path d="M29 31H74Q84 31 84 41Q84 53 72 56L55 62Q42 67 42 80H77"/><path d="M23 31a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M78 31a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M49 62a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M36 80a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M71 80a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/></svg>
             </div>
-            <p class="game-what">A sequence of grid positions lights up and the participant reproduces it. Sequences increase in length. Based on the <strong>Corsi block-tapping task</strong>, a standard visuospatial working memory assessment used in research since the 1970s.</p>
-            <div class="finding">
-              <p class="finding-label">Key research finding</p>
-              <p class="finding-text">Chan et al. (2015) found that visuospatial working memory training <strong>facilitated sequence learning and transferred to untrained cognitive tasks</strong> in both younger and older adults.</p>
-            </div>
-            <div class="study-links">
-              <a class="study-link" href="https://pubmed.ncbi.nlm.nih.gov/18814035/" target="_blank" rel="noopener">
-                <span class="study-link-icon">📄</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Exploring visual-spatial working memory: a critical review</div>
-                  <div class="study-link-meta">McAfoose & Baune (2009) — Neuropsychology Review · PubMed</div>
-                </div>
-              </a>
-              <a class="study-link" href="https://pubmed.ncbi.nlm.nih.gov/26398484/" target="_blank" rel="noopener">
-                <span class="study-link-icon">📄</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Visuospatial WM training facilitates sequence learning</div>
-                  <div class="study-link-meta">Chan et al. (2015) — Acta Psychologica · PubMed</div>
-                </div>
-              </a>
+            <div>
+              <p class="eyebrow">Sequential memory</p>
+              <h2>Pattern Memory</h2>
             </div>
           </div>
+          <p class="game-what">A sequence of panels lights up and you reproduce it in the same order. The sequence grows by one step each round. Based on the <strong>Corsi block-tapping task</strong>, a standard visuospatial working memory assessment used in research since the 1970s.</p>
+          <div class="finding">
+            <p class="eyebrow">Key research finding</p>
+            <p>Chan et al. (2015) found that visuospatial working memory training <strong>facilitated sequence learning and transferred to untrained cognitive tasks</strong> in both younger and older adults.</p>
+          </div>
+          <ul class="studies">
+            <li><a class="study" href="https://pubmed.ncbi.nlm.nih.gov/18814035/" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Exploring visual-spatial working memory: a critical review of concepts and models</div>
+                <div class="study-meta">McAfoose &amp; Baune (2009) · Neuropsychology Review · PubMed</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+            <li><a class="study" href="https://pubmed.ncbi.nlm.nih.gov/26398484/" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Visuospatial working memory training facilitates visually-aided explicit sequence learning</div>
+                <div class="study-meta">Chan et al. (2015) · Acta Psychologica · PubMed</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+          </ul>
         </article>
 
-        <article class="game-card g3">
-          <div class="game-card-inner">
-            <div class="game-top">
-              <div class="game-icon">🃏</div>
-              <div class="game-meta">
-                <p class="game-number">Game 04</p>
-                <h2 class="game-title">Card Match</h2>
-              </div>
+        <article class="card game a-amber">
+          <div class="game-top">
+            <div class="glyph" aria-hidden="true">
+              <svg viewBox="0 0 112 112"><path d="M56 21L87 38V74L56 92L25 74V38Z M25 38L56 56L87 38 M56 56V92"/><path d="M56 26V49 M30 71L50 59 M82 71L62 59"/></svg>
             </div>
-            <p class="game-what">Participants flip cards to find matching pairs, exercising <strong>visual-spatial and associative memory</strong>. The task requires encoding card positions and retrieving them during subsequent attempts.</p>
-            <div class="finding">
-              <p class="finding-label">Key research finding</p>
-              <p class="finding-text">Savulich et al. (2017) found that cognitive training using a memory game based on paired associate learning <strong>improved episodic memory in patients with amnestic mild cognitive impairment</strong>, with significant gains on the Cambridge Neuropsychological Test Automated Battery.</p>
-            </div>
-            <div class="study-links">
-              <a class="study-link" href="https://pubmed.ncbi.nlm.nih.gov/28898959/" target="_blank" rel="noopener">
-                <span class="study-link-icon">📄</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Cognitive Training Using a Novel Memory Game on an iPad in Patients with aMCI</div>
-                  <div class="study-link-meta">Savulich et al. (2017) — International Journal of Neuropsychopharmacology · PubMed</div>
-                </div>
-              </a>
-              <a class="study-link" href="https://journals.sagepub.com/doi/full/10.1177/01455613231163726" target="_blank" rel="noopener">
-                <span class="study-link-icon">📄</span>
-                <div class="study-link-content">
-                  <div class="study-link-title">Spaced Effect Learning and Blunting the Forgetfulness Curve</div>
-                  <div class="study-link-meta">Wollstein & Jabbour (2022) — Journal of Surgical Education · SAGE</div>
-                </div>
-              </a>
+            <div>
+              <p class="eyebrow">Associative memory</p>
+              <h2>Memory Palace</h2>
             </div>
           </div>
+          <p class="game-what">You study which icon sits in each square of a grid. The grid then goes blank and you place each icon from memory, with a retest of the same grid after 24 hours. This is <strong>paired associate learning</strong>: binding an object to a location and retrieving the pair later.</p>
+          <div class="finding">
+            <p class="eyebrow">Key research finding</p>
+            <p>Savulich et al. (2017) found that cognitive training using a memory game based on paired associate learning <strong>improved episodic memory in patients with amnestic mild cognitive impairment</strong>, with significant gains on the Cambridge Neuropsychological Test Automated Battery.</p>
+          </div>
+          <ul class="studies">
+            <li><a class="study" href="https://pubmed.ncbi.nlm.nih.gov/28898959/" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Cognitive training using a novel memory game on an iPad in patients with amnestic mild cognitive impairment</div>
+                <div class="study-meta">Savulich et al. (2017) · International Journal of Neuropsychopharmacology · PubMed</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+            <li><a class="study" href="https://journals.sagepub.com/doi/full/10.1177/01455613231163726" target="_blank" rel="noopener">
+              <div>
+                <div class="study-title">Spaced effect learning and blunting the forgetfulness curve</div>
+                <div class="study-meta">Wollstein &amp; Jabbour (2022) · Ear, Nose &amp; Throat Journal · SAGE</div>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a></li>
+          </ul>
         </article>
 
       </div>
@@ -421,49 +366,39 @@
       <div class="disclaimer">
         <p><strong>Disclaimer:</strong> The studies referenced on this page were conducted in controlled research settings. MindForge is not a medical product and does not claim to treat, diagnose, or cure any condition. Individual results may vary.</p>
       </div>
-    </div>
 
-    <div class="container" style="margin-top:60px;">
-      <p class="section-label">All 10 sources</p>
-      <div class="ref-section">
-        <div class="ref-header">
-          <p class="ref-header-title">Full Reference List</p>
-          <p class="ref-header-sub">All publicly accessible</p>
+      <h2 class="eyebrow section-label">All 10 sources</h2>
+      <div class="card refs">
+        <div class="refs-head">
+          <h2>Full reference list</h2>
+          <p>All publicly accessible</p>
         </div>
-        <a class="ref-row" href="https://pubmed.ncbi.nlm.nih.gov/18443283/" target="_blank" rel="noopener"><span class="ref-num">01</span><div class="ref-content"><div class="ref-title">Improving fluid intelligence with training on working memory</div><div class="ref-authors">Jaeggi et al. · PNAS 105(19) · 2008 · DOI: 10.1073/pnas.0801268105</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://www.pnas.org/doi/10.1073/pnas.0801268105" target="_blank" rel="noopener"><span class="ref-num">02</span><div class="ref-content"><div class="ref-title">Jaeggi et al. (2008) — Full text at PNAS.org</div><div class="ref-authors">Open access · pnas.org</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://scottbarrykaufman.com/wp-content/uploads/2014/08/au-et-al2014_nback-training-gf-meta-analysis.pdf" target="_blank" rel="noopener"><span class="ref-num">03</span><div class="ref-content"><div class="ref-title">Improving fluid intelligence with training on working memory: a meta-analysis</div><div class="ref-authors">Au et al. · Psychonomic Bulletin & Review 22(2) · 2015 · DOI: 10.3758/s13423-014-0699-x</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://www.nature.com/articles/s41598-021-82663-w" target="_blank" rel="noopener"><span class="ref-num">04</span><div class="ref-content"><div class="ref-title">Dual n-back working memory training evinces superior transfer effects compared to the method of loci</div><div class="ref-authors">Scientific Reports (Nature) · 2021</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://pubmed.ncbi.nlm.nih.gov/18814035/" target="_blank" rel="noopener"><span class="ref-num">05</span><div class="ref-content"><div class="ref-title">Exploring visual-spatial working memory: a critical review of concepts and models</div><div class="ref-authors">McAfoose & Baune · Neuropsychology Review 19(1) · 2009 · DOI: 10.1007/s11065-008-9063-0</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://pubmed.ncbi.nlm.nih.gov/26398484/" target="_blank" rel="noopener"><span class="ref-num">06</span><div class="ref-content"><div class="ref-title">Visuospatial working memory training facilitates visually-aided explicit sequence learning</div><div class="ref-authors">Chan et al. · Acta Psychologica 161 · 2015 · DOI: 10.1016/j.actpsy.2015.09.008</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://pubmed.ncbi.nlm.nih.gov/28898959/" target="_blank" rel="noopener"><span class="ref-num">07</span><div class="ref-content"><div class="ref-title">Cognitive Training Using a Novel Memory Game on an iPad in Patients with aMCI</div><div class="ref-authors">Savulich et al. · International Journal of Neuropsychopharmacology 20(6) · 2017 · DOI: 10.1093/ijnp/pyx040</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://journals.sagepub.com/doi/full/10.1177/01455613231163726" target="_blank" rel="noopener"><span class="ref-num">08</span><div class="ref-content"><div class="ref-title">Spaced Effect Learning and Blunting the Forgetfulness Curve</div><div class="ref-authors">Wollstein & Jabbour · Journal of Surgical Education · 2022 · DOI: 10.1177/01455613231163726</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener"><span class="ref-num">09</span><div class="ref-content"><div class="ref-title">Test-Enhanced Learning: Taking memory tests improves long-term retention</div><div class="ref-authors">Roediger & Karpicke · Psychological Science 17(3) · 2006 · DOI: 10.1111/j.1467-9280.2006.01693.x</div></div><span class="ref-arrow">↗</span></a>
-        <a class="ref-row" href="https://learninglab.psych.purdue.edu/downloads/2007/2007_Karpicke_Roediger_JML.pdf" target="_blank" rel="noopener"><span class="ref-num">10</span><div class="ref-content"><div class="ref-title">Repeated retrieval during learning is the key to long-term retention</div><div class="ref-authors">Karpicke & Roediger · Journal of Memory and Language 57(2) · 2007 · Full text PDF</div></div><span class="ref-arrow">↗</span></a>
+        <ol>
+          <li><a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/18443283/" target="_blank" rel="noopener"><span class="ref-num">01</span><div><div class="ref-title">Improving fluid intelligence with training on working memory</div><div class="ref-meta">Jaeggi et al. · PNAS 105(19) · 2008 · DOI: 10.1073/pnas.0801268105</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://www.pnas.org/doi/10.1073/pnas.0801268105" target="_blank" rel="noopener"><span class="ref-num">02</span><div><div class="ref-title">Jaeggi et al. (2008), full text at PNAS.org</div><div class="ref-meta">Open access · pnas.org</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://scottbarrykaufman.com/wp-content/uploads/2014/08/au-et-al2014_nback-training-gf-meta-analysis.pdf" target="_blank" rel="noopener"><span class="ref-num">03</span><div><div class="ref-title">Improving fluid intelligence with training on working memory: a meta-analysis</div><div class="ref-meta">Au et al. · Psychonomic Bulletin &amp; Review 22(2) · 2015 · DOI: 10.3758/s13423-014-0699-x</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://www.nature.com/articles/s41598-021-82663-w" target="_blank" rel="noopener"><span class="ref-num">04</span><div><div class="ref-title">Dual n-back working memory training evinces superior transfer effects compared to the method of loci</div><div class="ref-meta">Li et al. · Scientific Reports 11 · 2021 · DOI: 10.1038/s41598-021-82663-w</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/18814035/" target="_blank" rel="noopener"><span class="ref-num">05</span><div><div class="ref-title">Exploring visual-spatial working memory: a critical review of concepts and models</div><div class="ref-meta">McAfoose &amp; Baune · Neuropsychology Review 19(1) · 2009 · DOI: 10.1007/s11065-008-9063-0</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/26398484/" target="_blank" rel="noopener"><span class="ref-num">06</span><div><div class="ref-title">Visuospatial working memory training facilitates visually-aided explicit sequence learning</div><div class="ref-meta">Chan et al. · Acta Psychologica 161 · 2015 · DOI: 10.1016/j.actpsy.2015.09.008</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/28898959/" target="_blank" rel="noopener"><span class="ref-num">07</span><div><div class="ref-title">Cognitive training using a novel memory game on an iPad in patients with amnestic mild cognitive impairment (aMCI)</div><div class="ref-meta">Savulich et al. · International Journal of Neuropsychopharmacology 20(8) · 2017 · DOI: 10.1093/ijnp/pyx040</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://journals.sagepub.com/doi/full/10.1177/01455613231163726" target="_blank" rel="noopener"><span class="ref-num">08</span><div><div class="ref-title">Spaced effect learning and blunting the forgetfulness curve</div><div class="ref-meta">Wollstein &amp; Jabbour · Ear, Nose &amp; Throat Journal · 2022 · DOI: 10.1177/01455613231163726</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener"><span class="ref-num">09</span><div><div class="ref-title">Test-enhanced learning: taking memory tests improves long-term retention</div><div class="ref-meta">Roediger &amp; Karpicke · Psychological Science 17(3) · 2006 · DOI: 10.1111/j.1467-9280.2006.01693.x</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          <li><a class="ref" href="https://learninglab.psych.purdue.edu/downloads/2007/2007_Karpicke_Roediger_JML.pdf" target="_blank" rel="noopener"><span class="ref-num">10</span><div><div class="ref-title">Repeated retrieval during learning is the key to long-term retention</div><div class="ref-meta">Karpicke &amp; Roediger · Journal of Memory and Language 57(2) · 2007 · Full text PDF</div></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        </ol>
       </div>
     </div>
+  </main>
 
+  <footer>
     <div class="container">
-      <footer>
-        <div class="footer-logo">MINDFORGE</div>
-        <p class="footer-note">
-          All claims on this page link directly to their original source.
-        </p>
-      </footer>
+      <img src="logo-night.png" alt="MindForge AI" class="logo-night" width="191" height="26" />
+      <img src="logo-day.png" alt="MindForge AI" class="logo-day" width="191" height="26" />
+      <p>All claims on this page link directly to their original source.</p>
+      <div class="footer-links">
+        <a href="https://mindforgeappai.github.io/mindforge-support/">Support</a>
+        <a href="https://mindforgeappai.github.io/mindforge-privacy/">Privacy</a>
+      </div>
     </div>
-  </div>
-
-  <script>
-    const cards = document.querySelectorAll('.game-card');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 90);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    cards.forEach(card => observer.observe(card));
-  </script>
+  </footer>
 </body>
 </html>
